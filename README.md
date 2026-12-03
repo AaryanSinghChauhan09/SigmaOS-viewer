@@ -1,6 +1,6 @@
 # SigmaOS-viewer
 
-Image viewer for SigmaOS inspired by SigmaOS Linux
+Image viewer for SigmaOS SigmaOS-native component
 
 - **Category:** Utilities
 - **Engine:**  image_viewer
