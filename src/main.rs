@@ -1,9 +1,9 @@
 //! SigmaOS-viewer — image viewer CLI.
 //! Usage: viewer <dir|file> [next|prev|first|last|info|stats|formats|tag K V|rate N]
 
-use viewer::{HostFs, ImageViewer};
 use std::path::PathBuf;
 use std::process::exit;
+use viewer::{HostFs, ImageViewer};
 
 fn usage() -> ! {
     eprintln!("usage: viewer <path> [cmd]");
@@ -12,7 +12,9 @@ fn usage() -> ! {
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    if args.is_empty() { usage(); }
+    if args.is_empty() {
+        usage();
+    }
     let path = PathBuf::from(&args[0]);
     let cmd = args.get(1).map(|s| s.as_str()).unwrap_or("info");
     let mut v = ImageViewer::new(HostFs);
@@ -21,11 +23,16 @@ fn main() {
     let target = if path.is_dir() {
         path.clone()
     } else {
-        path.parent().map(|p| p.to_path_buf()).unwrap_or_else(|| PathBuf::from("."))
+        path.parent()
+            .map(|p| p.to_path_buf())
+            .unwrap_or_else(|| PathBuf::from("."))
     };
     let n = match v.load_dir(&target) {
         Ok(n) => n,
-        Err(e) => { eprintln!("viewer: {}", e); exit(1); }
+        Err(e) => {
+            eprintln!("viewer: {}", e);
+            exit(1);
+        }
     };
     if !path.is_dir() {
         if let Some(pos) = v.gallery.iter().position(|i| i.path == path) {
@@ -37,27 +44,56 @@ fn main() {
         match cmd {
             "info" => {
                 println!("{} images in {}", n, target.display());
-                if let Some(card) = v.info_card() { println!("{}", card); }
+                if let Some(card) = v.info_card() {
+                    println!("{}", card);
+                }
             }
-            "next" => { v.next().map_err(|e| e.to_string())?;
-                if let Some(c) = v.info_card() { println!("{}", c); } }
-            "prev" => { v.prev().map_err(|e| e.to_string())?;
-                if let Some(c) = v.info_card() { println!("{}", c); } }
-            "first" => { v.first(); if let Some(c)=v.info_card(){println!("{}",c);} }
-            "last" => { v.last(); if let Some(c)=v.info_card(){println!("{}",c);} }
+            "next" => {
+                v.next().map_err(|e| e.to_string())?;
+                if let Some(c) = v.info_card() {
+                    println!("{}", c);
+                }
+            }
+            "prev" => {
+                v.prev().map_err(|e| e.to_string())?;
+                if let Some(c) = v.info_card() {
+                    println!("{}", c);
+                }
+            }
+            "first" => {
+                v.first();
+                if let Some(c) = v.info_card() {
+                    println!("{}", c);
+                }
+            }
+            "last" => {
+                v.last();
+                if let Some(c) = v.info_card() {
+                    println!("{}", c);
+                }
+            }
             "stats" => {
                 let s = v.stats();
-                println!("{} images, {} total, {} animated, {} annotated",
-                    s.count, viewer::human_bytes(s.total_bytes), s.animated, s.annotated);
-                for (f, c) in &s.by_format { println!("  {:<8} {}", f, c); }
+                println!(
+                    "{} images, {} total, {} animated, {} annotated",
+                    s.count,
+                    viewer::human_bytes(s.total_bytes),
+                    s.animated,
+                    s.annotated
+                );
+                for (f, c) in &s.by_format {
+                    println!("  {:<8} {}", f, c);
+                }
             }
             "formats" => {
-                for f in viewer::ImageFormat::sniff(b"\x89PNG") .into_iter() {}
+                for f in viewer::ImageFormat::sniff(b"\x89PNG").into_iter() {}
                 // list supported
                 println!("png jpeg gif bmp webp tiff svg ico pnm qoi");
             }
             "tag" => {
-                if args.len() < 4 { return Err("tag <rating> <tag...>".into()); }
+                if args.len() < 4 {
+                    return Err("tag <rating> <tag...>".into());
+                }
                 let rating: u8 = args[2].parse().map_err(|_| "bad rating")?;
                 let tags: Vec<String> = args[3..].to_vec();
                 let cap = tags.join(" ");
@@ -65,7 +101,9 @@ fn main() {
                 println!("annotated");
             }
             "rate" => {
-                if args.len() < 3 { return Err("rate <0-5>".into()); }
+                if args.len() < 3 {
+                    return Err("rate <0-5>".into());
+                }
                 let r: u8 = args[2].parse().map_err(|_| "bad rating")?;
                 v.annotate(r, vec![], "");
                 println!("rated {}/5", r.min(5));
@@ -74,5 +112,8 @@ fn main() {
         }
         Ok(())
     })();
-    if let Err(e) = r { eprintln!("viewer: {}", e); exit(1); }
+    if let Err(e) = r {
+        eprintln!("viewer: {}", e);
+        exit(1);
+    }
 }
