@@ -475,7 +475,7 @@ impl<F: ImageFs> ImageViewer<F> {
 
     /// Load a directory into the gallery.
     pub fn load_dir(&mut self, dir: &Path) -> Result<usize, ViewError> {
-        let entries = self.fs.list_dir(dir).map_err(|e| ViewError::Io(e))?;
+        let entries = self.fs.list_dir(dir).map_err(ViewError::Io)?;
         let mut imgs = vec![];
         for p in entries {
             let name = p.file_name().and_then(|n| n.to_str()).unwrap_or("");
@@ -489,7 +489,7 @@ impl<F: ImageFs> ImageViewer<F> {
                 imgs.push(info);
             }
         }
-        self.sort_gallery(&mut imgs);
+        self.sort_gallery(&mut imgs[..]);
         let n = imgs.len();
         self.gallery = imgs;
         self.index = 0;
@@ -526,7 +526,7 @@ impl<F: ImageFs> ImageViewer<F> {
         })
     }
 
-    fn sort_gallery(&self, imgs: &mut Vec<ImageInfo>) {
+    fn sort_gallery(&self, imgs: &mut [ImageInfo]) {
         match self.sort {
             SortOrder::Name => imgs.sort_by(|a, b| a.path.cmp(&b.path)),
             SortOrder::NameDesc => imgs.sort_by(|a, b| b.path.cmp(&a.path)),
@@ -547,7 +547,7 @@ impl<F: ImageFs> ImageViewer<F> {
     }
 
     /// Navigate.
-    pub fn next(&mut self) -> Result<(), ViewError> {
+    pub fn next_image(&mut self) -> Result<(), ViewError> {
         if self.gallery.is_empty() {
             return Err(ViewError::EmptyGallery);
         }
@@ -807,7 +807,7 @@ mod tests {
         assert_eq!(n, 3);
         // sorted by path: a.png, b.png, c.gif → current is a.png
         assert_eq!(v.current().unwrap().path.file_name().unwrap(), "a.png");
-        v.next().unwrap();
+        v.next_image().unwrap();
         assert_eq!(v.current().unwrap().path.file_name().unwrap(), "b.png");
         v.prev().unwrap();
         assert_eq!(v.current().unwrap().path.file_name().unwrap(), "a.png");
@@ -870,7 +870,7 @@ mod tests {
     fn empty_gallery_nav_errors() {
         let fs = MemFs::default();
         let mut v = ImageViewer::new(fs);
-        assert!(v.next().is_err());
+        assert!(v.next_image().is_err());
         assert!(v.prev().is_err());
     }
 

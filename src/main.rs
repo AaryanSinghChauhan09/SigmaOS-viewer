@@ -49,7 +49,7 @@ fn main() {
                 }
             }
             "next" => {
-                v.next().map_err(|e| e.to_string())?;
+                v.next_image().map_err(|e| e.to_string())?;
                 if let Some(c) = v.info_card() {
                     println!("{}", c);
                 }
@@ -86,7 +86,7 @@ fn main() {
                 }
             }
             "formats" => {
-                for f in viewer::ImageFormat::sniff(b"\x89PNG").into_iter() {}
+                for _f in viewer::ImageFormat::sniff(b"\x89PNG").into_iter() {}
                 // list supported
                 println!("png jpeg gif bmp webp tiff svg ico pnm qoi");
             }
