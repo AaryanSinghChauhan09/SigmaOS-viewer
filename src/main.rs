@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-viewer — image viewer CLI.
 //! Usage: viewer <dir|file> [next|prev|first|last|info|stats|formats|tag K V|rate N]
 
