@@ -1,6 +1,6 @@
 ---
 name: sigmaos-viewer-maintenance
-description: Maintain SigmaOS-viewer (system): Viewer component for SigmaOS
+description: "Maintain SigmaOS-viewer (system): Viewer component for SigmaOS"
 ---
 
 # SigmaOS-viewer Maintenance & Parity Skill
