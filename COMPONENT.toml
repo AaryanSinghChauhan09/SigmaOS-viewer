@@ -3,7 +3,7 @@ name = "SigmaOS-viewer"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Viewer component for SigmaOS"
+description = "image viewer core"
 upstream = []
 
 [contract]
