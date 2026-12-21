@@ -1,6 +1,6 @@
 # SigmaOS-viewer Component Wiki
 
-Viewer component for SigmaOS
+image viewer core
 
 ## Component contract
 
