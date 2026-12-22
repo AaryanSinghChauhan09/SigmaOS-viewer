@@ -4,7 +4,7 @@ image viewer core
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-viewer`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
