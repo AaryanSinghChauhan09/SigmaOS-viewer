@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Viewer component for SigmaOS
+- **Description:** image viewer core
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-viewer` · Version `0.1.0` · Kind `media_player` · Category `Creative`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

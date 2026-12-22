@@ -1,6 +1,6 @@
 # SigmaOS-viewer
 
-- **Description:** Viewer component for SigmaOS
+- **Description:** image viewer core
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~1049 non-empty LOC
 - **Tests:** `tests/` present
