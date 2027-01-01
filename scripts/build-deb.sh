@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: image viewer core
- image viewer core
+ SigmaOS component: image viewer core
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
