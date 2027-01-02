@@ -1,6 +1,7 @@
 ## SigmaOS-viewer
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-viewer — Development Plan
 - [omarchy-viewer_Wiki](omarchy-viewer_Wiki.md) — SigmaOS-viewer Component Wiki
 - [viewer_Wiki](viewer_Wiki.md) — SigmaOS-viewer Component Wiki
 
